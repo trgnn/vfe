@@ -17,7 +17,7 @@ album-staging/*
 album-archive/*
 !album-archive/.gitkeep
 
-# Album and series media: served from cdn.trognon.space (tools/media-sync.sh),
+# Album and series media: served from cdn.trgnn.com (tools/media-sync.sh),
 # not the repo. The local copy under site/assets/{album,series}/ is the source.
 site/assets/album/
 site/assets/series/

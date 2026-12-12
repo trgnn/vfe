@@ -1,5 +1,5 @@
 #!/bin/bash
-# Mirror the live album/series media to cdn.trognon.space.
+# Mirror the live album/series media to cdn.trgnn.com.
 #
 # The local copy under site/assets/{album,series}/ is the source of truth; online,
 # it lives in the Cloudflare R2 bucket `cdn`, folder vfe/assets/ (the site prepends

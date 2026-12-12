@@ -2,12 +2,12 @@
 
 A gallery of virtual photography: screenshots taken in the 2D and 3D worlds of video games, curated into albums, series and collections.
 
-Live at https://vfe.trognon.space
+Live at https://vfe.trgnn.com
 
 ## How it works
 
 - `site/` is the whole site: static HTML, CSS and vanilla JS, no framework and no build step. One page (`index.html`) renders every view from query params (`?album=`, `?series=`, `?collection=`, `?mix=`), from the data in `site/data/vfe.json`.
-- Images are not in the repo. They are served from `cdn.trognon.space/vfe` (Cloudflare R2), switched by `VFE_MEDIA_BASE` in `site/js/config.js`.
+- Images are not in the repo. They are served from `cdn.trgnn.com/vfe` (Cloudflare R2), switched by `VFE_MEDIA_BASE` in `site/js/config.js`.
 - Each image comes in three versions: a thumbnail for the grid (AVIF), a full-screen image (AVIF) and a download (JPEG).
 
 ## The back-office

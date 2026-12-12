@@ -21,7 +21,7 @@ src/
 test/                    node --test, on temporary copies
 tools/media-sync.sh      mirrors site/assets/{album,series} to the R2 bucket (report, --apply)
 tools/tag-release.sh     bumps VFE_VERSION and tags a milestone
-wrangler.jsonc           Cloudflare Worker serving site/ on vfe.trognon.space
+wrangler.jsonc           Cloudflare Worker serving site/ on vfe.trgnn.com
 ```
 
 ## Data model (`site/data/vfe.json`)
@@ -39,7 +39,7 @@ wrangler.jsonc           Cloudflare Worker serving site/ on vfe.trognon.space
 
 - `site/assets/{album,series}/{slug}/thumbs/{file}.avif` (AVIF q50, 760 px short side), `full/{file}.avif` (AVIF q80), `downloads/{file}.jpg` (JPEG q95 4:4:4 from a PNG/TIFF master; a JPEG master is copied as is). Encoded by `src/backoffice/media.js` with sharp; EXIF orientation applied, sRGB output.
 - New names are `{slug}_{NN}` after the highest number in use. The slug can't change: it names the folder and the files.
-- Online: R2 bucket `cdn`, prefix `vfe/assets/`, served at `https://cdn.trognon.space/vfe/assets/…`. The path after `VFE_MEDIA_BASE` is the same locally and online.
+- Online: R2 bucket `cdn`, prefix `vfe/assets/`, served at `https://cdn.trgnn.com/vfe/assets/…`. The path after `VFE_MEDIA_BASE` is the same locally and online.
 - Downloads are fetched cross-origin (`gallery.js` `download()`), which relies on the cdn's CORS header.
 
 ## Invariants

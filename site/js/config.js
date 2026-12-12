@@ -1,12 +1,12 @@
 // Base URL for album media (thumbs / full / downloads).
 //
 // Empty string  → media served from the same origin (/assets/album/… , /assets/series/…).
-// cdn base URL  → media served from cdn.trognon.space (Cloudflare R2, folder vfe/),
+// cdn base URL  → media served from cdn.trgnn.com (Cloudflare R2, folder vfe/),
 //     mirrored by tools/media-sync.sh.
 //
 // The path after the base is identical in both cases (assets/{album,series}/…),
 // so switching providers is a one-line change here.
-const VFE_MEDIA_BASE = 'https://cdn.trognon.space/vfe';
+const VFE_MEDIA_BASE = 'https://cdn.trgnn.com/vfe';
 
 // Conceptual milestone version, mirrored from the current annotated Git tag.
 // Scheme: v{major}.{minor} — major = change of direction, minor = functional

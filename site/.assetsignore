@@ -1,4 +1,4 @@
-# Not part of the deployed site: media is served from cdn.trognon.space,
+# Not part of the deployed site: media is served from cdn.trgnn.com,
 # the rest is local tooling.
 assets/album/**
 assets/series/**

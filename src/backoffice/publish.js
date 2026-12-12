@@ -1,4 +1,4 @@
-// Publishing: mirror the local media to cdn.trognon.space (tools/media-sync.sh),
+// Publishing: mirror the local media to cdn.trgnn.com (tools/media-sync.sh),
 // then commit and push site/ — Workers Builds deploys on push.
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";

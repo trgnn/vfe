@@ -197,7 +197,7 @@ function buildNav(VFE) {
         </div>
         ${admin}
         <div class="SM">
-          <a href="https://go.trognon.space/socials/instagram" target="_blank" aria-label="Instagram">
+          <a href="https://go.trgnn.com/socials/instagram" target="_blank" aria-label="Instagram">
             <img src="/assets/instagram.svg" alt="" width="20" height="20" />
           </a>
           ${version}
