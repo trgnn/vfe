@@ -9,11 +9,11 @@
 //   npm run -s vfe -- import <album|series> <slug> <folder>   encode a folder of masters (natural order),
 //                                                    creating the album or series if needed
 //   npm run -s vfe -- reencode <album|series> <slug>           regenerate thumbs/ and full/
-//   npm run -s vfe -- publish [--apply] [-m "message"]         media to the cdn, commit and push site/
+//   npm run -s publish [-- -m "message"]                      media to the cdn, then commit and push site/
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as actions from "./backoffice/actions.js";
-import { report, publish } from "./backoffice/publish.js";
+import { publish } from "./backoffice/publish.js";
 import { startServer } from "./backoffice/server.js";
 import { find } from "./core/model.js";
 
@@ -66,17 +66,7 @@ async function main() {
       return;
     }
     case "publish": {
-      const message = flag("-m");
-      if (!args.includes("--apply")) {
-        const r = report(ROOT);
-        if (r.problems.length) console.log(`Problems:\n${r.problems.join("\n")}\n`);
-        console.log(`Media:\n${r.media.text}\n`);
-        console.log(r.changes.length ? `Site changes:\n${r.changes.join("\n")}` : "Site changes: none.");
-        if (r.unpushed) console.log(`${r.unpushed} commit(s) not pushed yet.`);
-        console.log("\nNothing published. Run with --apply to publish.");
-        return;
-      }
-      console.log(publish(ROOT, message));
+      console.log(publish(ROOT, flag("-m")));
       return;
     }
     default:

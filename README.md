@@ -21,17 +21,16 @@ npm run admin    # http://localhost:4340/admin/ — and a preview of the site at
 - **Albums, Series**: create one, fill in its name, era and credits, then drop the masters (PNG, TIFF or JPEG) on its page. They're added in the natural order of their names (`shot (2)` before `shot (10)`), then drag them into place. The star marks a featured image.
 - **Collections**: groups of albums.
 - **Starred**: the Explore menu's mixes (the first one is the home page) and pinned items.
-- **Publish…**: shows what changed, then mirrors the images to the cdn, commits `site/` and pushes. The push deploys the site.
 
 The same actions from the command line:
 
 ```bash
 npm run -s vfe -- list
 npm run -s vfe -- import album metroExodus ~/Exports/metro    # create if needed, add a folder of masters
-npm run -s vfe -- publish            # what would be published; --apply to publish
+npm run -s publish                   # mirror the images to the cdn, then commit site/ and push: the push deploys
 ```
 
-Needs Node 22 or later. Publishing needs the cdn repo at `~/Projects/trgnn/trgnn/cdn`, whose `sync.sh` mirrors the media (rclone, and the 1Password CLI `op` for the Cloudflare token).
+Publishing is that one command (the back-office has no Publish button); a bare `git push` would put pages online without their new images. Needs Node 22 or later. Publishing needs the cdn repo at `~/Projects/trgnn/trgnn/cdn`, whose `sync.sh` mirrors the media (rclone, and the 1Password CLI `op` for the Cloudflare token).
 
 ## Deploy
 

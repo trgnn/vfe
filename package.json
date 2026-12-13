@@ -6,6 +6,7 @@
   "scripts": {
     "admin": "node src/cli.js admin",
     "vfe": "node src/cli.js",
+    "publish": "node src/cli.js publish",
     "test": "node --test test/"
   },
   "engines": {

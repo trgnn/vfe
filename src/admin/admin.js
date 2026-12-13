@@ -1,4 +1,4 @@
-// VFE back-office: albums, series, collections, Starred, publishing.
+// VFE back-office: albums, series, collections, Starred. Publishing is `npm run publish`.
 // Reads and writes through the local API (src/backoffice/server.js). Its controls are the trgnn-ds kit's (kit/,
 // copied by the kit's sync.mjs): tabs, buttons, rows, menus instead of native selects, dialogs, toast.
 import { THEMES, applyTheme, currentTheme, setTheme, toggleMenu, overlayScrollbars, tabRow, toast, openDialog, icon, iconNode } from "./kit/ui.js";
@@ -43,7 +43,6 @@ const moved = (arr, from, to) => {
   next.splice(to, 0, next.splice(from, 1)[0]);
   return next;
 };
-const setLabel = (b, label) => (b.querySelector("span").textContent = label);
 
 let statusTimer;
 function setStatus(text) {
@@ -82,8 +81,8 @@ async function refresh() {
 const save = (route, body) => post(route, body).then(refresh, refresh);
 
 // A dialog of the kit: its name and a close button in its bar, then its content
-function dialog(name, body, { wide = false } = {}) {
-  const d = h("dialog", { class: `tui-dialog${wide ? " is-wide" : ""}`, "aria-label": name },
+function dialog(name, body) {
+  const d = h("dialog", { class: "tui-dialog", "aria-label": name },
     h("div", { class: "tui-bar" }, h("div", { class: "tui-bar-title" }, h("span", {}, name)), iconBtn("x", "Close", () => d.close())),
     h("div", { class: "dialog-body" }, body));
   d.addEventListener("close", () => d.remove());
@@ -415,45 +414,6 @@ function renderStarred() {
         : h("div", { class: "tui-empty" }, "Nothing pinned.")));
 }
 
-// --- Publish -------------------------------------------------------------------
-async function openPublish() {
-  const body = h("div", { class: "dialog-body", style: "padding:0" }, h("p", { class: "note" }, "Checking…"));
-  const message = h("input", { class: "field is-boxed", placeholder: "Update the gallery", "aria-label": "Commit message" });
-  const go = btn("Publish", null, { primary: true });
-  go.disabled = true;
-  const d = dialog("Publish", [body, h("div", { class: "actions" }, btn("Close", () => d.close()), go)], { wide: true });
-  let r;
-  try {
-    r = await request("/admin/api/publish");
-  } catch {
-    return d.close();
-  }
-  const nothing = !r.media.pending && !r.changes.length && !r.unpushed;
-  body.replaceChildren(...[
-    r.problems.length ? h("ul", { class: "problems" }, r.problems.map((p) => h("li", {}, p))) : null,
-    r.media.error ? h("p", { class: "problems" }, "The cdn can't be reached:") : h("h3", {}, r.media.pending ? "Media to mirror" : "Media: in sync with the cdn."),
-    r.media.pending || r.media.error ? h("pre", {}, r.media.text) : null,
-    h("h3", {}, r.changes.length ? "Site changes" : "Site: nothing to commit."),
-    r.changes.length ? h("pre", {}, r.changes.join("\n")) : null,
-    r.unpushed ? h("p", { class: "note" }, `${r.unpushed} commit${r.unpushed === 1 ? "" : "s"} not pushed yet.`) : null,
-    nothing ? null : message,
-  ].filter(Boolean));
-  go.disabled = nothing || r.problems.length > 0 || r.media.error;
-  go.onclick = async () => {
-    go.disabled = true;
-    setLabel(go, "Publishing…");
-    try {
-      const log = await post("publish", { message: message.value.trim() }, "Publishing…");
-      body.replaceChildren(h("p", {}, "Published. The site deploys in a minute or two."), h("pre", {}, log));
-      go.remove();
-    } catch {
-      go.disabled = false;
-      setLabel(go, "Publish");
-    }
-  };
-  if (!nothing) message.focus();
-}
-
 // --- Page ------------------------------------------------------------------------
 function render() {
   for (const b of document.querySelectorAll("#tabs .tui-tab")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
@@ -485,7 +445,6 @@ for (const b of document.querySelectorAll("#tabs .tui-tab")) {
   });
 }
 tabRow($("#tabs"), { shortcuts: true });
-$("#publish").addEventListener("click", openPublish);
 let saved = "system";
 try {
   saved = localStorage.getItem("layout-theme") || "system";

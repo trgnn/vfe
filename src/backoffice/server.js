@@ -6,7 +6,6 @@ import { readFileSync, existsSync, statSync, createReadStream } from "node:fs";
 import { join, extname, normalize, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as actions from "./actions.js";
-import { report, publish } from "./publish.js";
 
 const UI = join(dirname(fileURLToPath(import.meta.url)), "..", "admin");
 const MIME = {
@@ -54,7 +53,6 @@ const ROUTES = {
   "images/delete": (root, b) => actions.deleteImage(root, b),
   "images/reencode": (root, b) => actions.reencodeItem(root, b),
   "starred": (root, b) => actions.saveStarred(root, b),
-  "publish": (root, b) => publish(root, b.message || undefined),
 };
 
 export function startServer(root, port) {
@@ -68,7 +66,6 @@ export function startServer(root, port) {
         return res.end();
       }
       if (p === "/admin/api/state" && req.method === "GET") return send(res, 200, actions.state(root));
-      if (p === "/admin/api/publish" && req.method === "GET") return send(res, 200, { ok: true, result: report(root) });
       if (p === "/admin/api/images/add" && req.method === "POST") {
         const q = url.searchParams;
         const input = await readRaw(req);

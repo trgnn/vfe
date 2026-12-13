@@ -1,5 +1,7 @@
-// Publishing: mirror the local media to cdn.trgnn.com (tools/media-sync.sh),
-// then commit and push site/ — Workers Builds deploys on push.
+// Publishing, one gesture (`npm run publish`): mirror the local media to
+// cdn.trgnn.com (tools/media-sync.sh), then commit and push site/; Workers
+// Builds deploys on push. The back-office only edits: it has no Publish button.
+// A bare `git push` would put pages online without their new images.
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { existsSync } from "node:fs";
@@ -28,19 +30,6 @@ function check(root) {
   const out = problems(data);
   if (missing.length) out.push(`${missing.length} image(s) missing locally (${missing.slice(0, 3).join(", ")}${missing.length > 3 ? "…" : ""}).`);
   return out;
-}
-
-// What publishing would do: the media diff and the site files changed.
-export function report(root) {
-  const media = run(root, join(root, "tools", "media-sync.sh"), []);
-  const status = git(root, "status", "--porcelain", "--", "site");
-  const ahead = git(root, "rev-list", "--count", "@{u}..HEAD");
-  return {
-    problems: check(root),
-    media: { pending: media.code === 0, error: media.code !== 0 && media.code !== 10, text: media.out },
-    changes: status.out ? status.out.split("\n") : [],
-    unpushed: Number(ahead.out) || 0,
-  };
 }
 
 // Mirror the media, then commit site/ and push. Stops at the first failure.

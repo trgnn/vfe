@@ -12,7 +12,7 @@ html, body { margin: 0; background: var(--tui-bg); color: var(--tui-text); font:
 button, input, textarea { font: inherit; color: inherit; }
 svg { display: block; flex: none; }
 
-/* The top bar: back to the site, the theme, the sections, then publishing */
+/* The top bar: back to the site, the theme, the sections, the status */
 .bar { position: sticky; top: 0; z-index: 5; background: var(--tui-bg); border-bottom: 1px solid var(--tui-line); }
 /* Never wider than the page below it: the width of its column (760, or 1200 for an item), set by render() */
 .bar { max-width: 760px; margin-inline: auto; }
@@ -22,7 +22,6 @@ body[data-width="wide"] .bar { max-width: 1200px; }
 .page.wide { max-width: 1200px; }
 .page > * + * { margin-top: var(--tui-space-xl); }
 .note { margin: 0; color: var(--tui-muted); font-size: var(--tui-text-s); }
-.problems { margin: 0; padding-left: var(--tui-space-l); color: var(--tui-danger); font-size: var(--tui-text-s); }
 
 /* Two controls not in the kit yet: a text field edited in place, and a switch */
 .field { width: 100%; min-width: 0; height: var(--tui-ctl-h); padding: 0 var(--tui-ctl-x); border: 1px solid transparent; border-radius: var(--tui-radius-m); background: transparent; color: var(--tui-text); font-size: var(--tui-text-s); transition: background-color var(--tui-duration) ease, border-color var(--tui-duration) ease; }
@@ -82,11 +81,8 @@ body[data-width="wide"] .bar { max-width: 1200px; }
 
 /* Dialogs: the kit's; their content a 16 px zone */
 .tui-dialog { width: 460px; }
-.tui-dialog.is-wide { width: 640px; }
 .dialog-body { display: flex; flex-direction: column; gap: var(--tui-space-l); padding: 0 var(--tui-gutter) var(--tui-gutter); font-size: var(--tui-text-s); }
 .dialog-body .actions { justify-content: flex-end; }
-.dialog-body pre { max-height: 260px; margin: 0; padding: var(--tui-space-m); overflow: auto; border-radius: var(--tui-radius-m); background: var(--tui-code); font-size: var(--tui-text-xs); white-space: pre-wrap; }
-.dialog-body h3 { margin: 0; color: var(--tui-muted); font-size: var(--tui-text-s); font-weight: normal; }
 
 @media (prefers-reduced-motion: reduce) { .field, .switch, .switch::after, .grip, .drop, .tile .tools .tui-icon-btn { transition: none; } }
 /* A hint in place of a section's title: muted, not a title */

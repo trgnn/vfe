@@ -48,7 +48,7 @@ wrangler.jsonc           Cloudflare Worker serving site/ on vfe.trgnn.com
 - The local images are the source: `media-sync.sh --apply` deletes online what is missing locally. Never publish from a checkout without them.
 - Images stay out of the Worker deploy (`site/.assetsignore`).
 - `VFE_VERSION` changes only through `tools/tag-release.sh`.
-- Publishing commits only `site/` and pushes; the push deploys.
+- Publishing is `npm run publish` (no button in the back-office): media to the cdn, then it commits only `site/` and pushes; the push deploys.
 
 ## Checks
 
