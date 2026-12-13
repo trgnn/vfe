@@ -1,5 +1,5 @@
 /* trgnn-ds — les composants : focus, fade, edge, button, icon-button, segmented, pill, row, link-button, link, date, section-head, empty, kbd, bar, menu, enter, tabs, toast, dialog, tag, chip, switch.
-   Assemblé par sync.mjs depuis ~/Projects/trgnn-ds/trgnn-ds/css/components/ :
+   Assemblé par sync.mjs depuis ~/Projects/trognon-space/trognon-space/ds/css/components/ :
    ne pas modifier ici. Seulement des classes `tui-*`, rien de global. */
 
 /* --- Anneau de focus. Ce qu'il est et comment s'en servir : docs/focus.md */

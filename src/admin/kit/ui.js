@@ -1,5 +1,5 @@
 // trgnn-ds — le JavaScript commun : theme, popover, menu, scrollbars, fade, tabs, toast, dialog, icons (module ESM).
-// Assemblé par sync.mjs depuis ~/Projects/trgnn-ds/trgnn-ds/js/ : ne pas
+// Assemblé par sync.mjs depuis ~/Projects/trognon-space/trognon-space/ds/js/ : ne pas
 // modifier ici.
 
 // trgnn-ds — le thème. Les trois choix, leur nom et leur icône (Lucide). Le
