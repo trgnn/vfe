@@ -9,13 +9,13 @@
 #   tools/media-sync.sh --apply    APPLY it: upload missing/changed, delete extras
 #
 # Only vfe/assets/album/ and vfe/assets/series/ are ever touched in the bucket.
-# The mirror itself is the shared cdn script (~/Projects/trognon-space/cdn/sync.sh:
+# The mirror itself is the shared cdn script (~/Projects/trgnn/trgnn/cdn/sync.sh:
 # rclone, the Cloudflare token from 1Password).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ASSETS="$SCRIPT_DIR/../site/assets"
-SYNC="$HOME/Projects/trognon-space/cdn/sync.sh"
+SYNC="$HOME/Projects/trgnn/trgnn/cdn/sync.sh"
 
 [ -x "$SYNC" ] || { echo "The cdn repo is missing: $SYNC" >&2; exit 1; }
 # A checkout without its images would delete them online: refuse.
